@@ -1,8 +1,7 @@
 output "tags" {
   value = {
-    owner        = "tech4life"
-    environment  = var.environment
-    managed_by   = "terraform"
-    what_is_this = var.what_is_this
+    owner       = "tech4life"
+    managed_by  = "terraform"
+    environment = var.environment
   }
 }
