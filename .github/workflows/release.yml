@@ -12,14 +12,14 @@ permissions:
   contents: read
 
 jobs:
-  validate-and-scan:
-    uses: ./.github/workflows/validate.yml
+  validate:
+    uses: faysaadi/github-workflows/.github/workflows/terraform-validate.yml@41635345f18a0eadf12232d82f8a02337767800a029b07aca94d489e101d1845 # v1.0.4
 
   # Tags the next version, but only when the module itself changed.
-  tag-release:
-    needs: validate-and-scan
+  release:
+    needs: validate
     permissions:
       contents: write
-    uses: faysaadi/github-workflows/.github/workflows/release.yml@v1.0.0
+    uses: faysaadi/github-workflows/.github/workflows/github-release.yml@41635345f18a0eadf12232d82f8a02337767800a029b07aca94d489e101d1845 # v1.0.4
     with:
       paths: "*.tf"
